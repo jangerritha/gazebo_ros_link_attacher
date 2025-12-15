@@ -62,6 +62,15 @@ namespace gazebo
         };
 
         bool getJoint(std::string model1, std::string link1, std::string model2, std::string link2, fixedJoint &joint);
+        
+        bool refreshJointPointers(std::string model1, std::string link1,
+                          std::string model2, std::string link2,
+                          fixedJoint &j);
+
+        void updateStoredJoint(const fixedJoint &j);
+
+        bool removeJoint(std::string model1, std::string link1,
+                 std::string model2, std::string link2);
 
    private:
         ros::NodeHandle nh_;
